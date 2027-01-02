@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore a two-storey villa with a limestone terrace and a su</title>
+<!-- Manifest Real kit 1.0.0. How to edit this scene: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/GUIDE.txt  Sources of models, photos and materials: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/CREDITS.md -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}#ld{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#fff;animation:ld 1s linear infinite}@keyframes ld{to{transform:rotate(1turn)}}</style>
+<script>addEventListener('m3d:edit-mode',e=>{window.__mkEdit=!!e.detail?.editing});
+// a file did not arrive: load the page once more, then offer a button
+{const fail=()=>{if(window.__M3D_EDITOR__?.ready)return;if(!history.state?.mkr){history.replaceState({mkr:1},'');setTimeout(()=>location.reload(),500);return}const d=document.getElementById('ld');if(d)d.outerHTML='<button id="ld" style="animation:none;background:#fff;border:0;color:#111;font:22px/34px sans-serif" onclick="location.reload()" aria-label="reload">↻</button>'};
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||/failed to fetch|load failed|networkerror|importing a module/i.test(e.message||''))fail()},true)}
+for(const [r,l] of [['modulepreload',"three/three.module.min.js three/three.core.min.js kit/kit.js kit/glsl.js kit/engine.js kit/real.js kit/thin.js kit/props.js kit/sdf.js kit/car.js kit/building.js kit/ik.js kit/house.js kit/tree.js kit/grass.js kit/gi.js real/tex/bark.js real/hdri/sunset.js real/tex/grass2.js real/tex/plaster.js real/tex/sandstone.js real/tex/slabs.js real/tex/concrete.js real/tex/oak.js real/tex/deck.js real/tex/linen.js real/model/lounge-chair.js real/model/sofa.js real/model/coffee-table-round.js real/model/vase2.js real/model/clay-pot.js real/model/watering-can.js real/person/w-green.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/controls/OrbitControls.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/loaders/GLTFLoader.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/BufferGeometryUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/libs/meshopt_decoder.module.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/SkeletonUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/geometries/RoundedBoxGeometry.js"],['preload',"real/tex/bark-c.webp real/tex/bark-n.avif real/tex/bark-m.webp real/hdri/sunset-b.webp real/hdri/sunset-g.webp real/tex/grass2-c.webp real/tex/grass2-n.webp real/tex/grass2-m.webp real/tex/plaster-c.webp real/tex/plaster-n.avif real/tex/plaster-m.webp real/tex/sandstone-c.webp real/tex/sandstone-n.webp real/tex/sandstone-m.webp real/tex/slabs-c.webp real/tex/slabs-n.webp real/tex/slabs-m.webp real/tex/concrete-c.webp real/tex/concrete-n.avif real/tex/concrete-m.webp real/tex/oak-c.webp real/tex/oak-n.webp real/tex/oak-m.webp real/tex/deck-c.webp real/tex/deck-n.webp real/tex/deck-m.webp real/tex/linen-c.webp real/tex/linen-n.webp real/tex/linen-m.avif real/model/lounge-chair.glb real/model/sofa.glb real/model/coffee-table-round.glb real/model/vase2.glb real/model/clay-pot.glb real/model/watering-can.glb real/person/w-green.glb"]])for(const u of l.split(' '))if(u){const e=document.createElement('link');e.rel=r;if(r==='preload')e.as='fetch';e.crossOrigin='anonymous';e.href=new URL(u,"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/");document.head.append(e)}</script>
+<script type="importmap">{"imports":{"three":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/three/three.module.min.js","three/addons/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/","kit":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/kit.js","kit/audio":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/audio.js","kit/books":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/books.js","kit/building":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/building.js","kit/car":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/car.js","kit/depth":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/depth.js","kit/gi":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/gi.js","kit/glsl":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/glsl.js","kit/grass":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/grass.js","kit/ik":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ik.js","kit/labels":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/labels.js","kit/land":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/land.js","kit/office":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/office.js","kit/particles":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/particles.js","kit/phys":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/phys.js","kit/pinyin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/pinyin.js","kit/props":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/props.js","kit/real":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/real.js","kit/ribbon":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ribbon.js","kit/room":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/room.js","kit/sdf":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sdf.js","kit/street":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/street.js","kit/thin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/thin.js","kit/town":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/town.js","kit/tree":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/tree.js","kit/volume":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/volume.js","kit/walk":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/walk.js","kit/sky":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sky.js","kit/house":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/house.js","kit/set":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/set.js","kit/shape":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/shape.js","real/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/real/"}}</script>
+</head>
+<body>
+<i id="ld"></i>
+<script type="module">
+// Explore a two-storey villa with a limestone terrace and a sunlit pool.
+import { createStage, THREE, rng } from 'kit';
+import { bounce } from 'kit/gi';
+import { meadow } from 'kit/grass';
+import { house, pool } from 'kit/house';
+import { mesh, rbox } from 'kit/props';
+import { useSky, ground, haze, metres, glassy } from 'kit/real';
+import { forest } from 'kit/tree';
+import sunset from 'real/hdri/sunset.js';
+import grass from 'real/tex/grass2.js';
+import plaster from 'real/tex/plaster.js';
+import sandstone from 'real/tex/sandstone.js';
+import slabs from 'real/tex/slabs.js';
+import concrete from 'real/tex/concrete.js';
+import oak from 'real/tex/oak.js';
+import deck from 'real/tex/deck.js';
+import linen from 'real/tex/linen.js';
+import lounge from 'real/model/lounge-chair.js';
+import sofa from 'real/model/sofa.js';
+import lowTable from 'real/model/coffee-table-round.js';
+import vase from 'real/model/vase2.js';
+import planter from 'real/model/clay-pot.js';
+import wateringCan from 'real/model/watering-can.js';
+import woman from 'real/person/w-green.js';
+
+const arrival = [10.6, 1.68, 18.3];
+const composition = [0, 2.2, 2.35];
+const S = createStage({
+  eye: arrival, look: composition, fov: 38,
+  near: .06, far: 220, shadowSize: 16, minDist: 2, maxDist: 38,
+  hint: 'Tap the pool to move to the water’s edge.'
+});
+S.o.meter = { key: .17, min: .8, max: 1.7 };
+S.o.bloom = .45;
+useSky(S, sunset, { rot: 3.7, k: .85, sun: 1.65, blur: .18 });
+ground(S, grass, { size: 112, wild: .68, tile: 2.4, tint: '#9a9e78' });
+haze(S, { density: .0018, rays: .08 });
+
+const random = rng(942);
+const ivory = plaster.mat({ dye: '#e5dfd3', tile: 2.5, roughness: .84 });
+const limestone = sandstone.mat({ dye: '#c5b299', tile: 1.3, bump: .018 });
+const paving = slabs.mat({ dye: '#d5c6ae', tile: 1.5, roughness: .79 });
+const roof = concrete.mat({ dye: '#92928b', tile: 2 });
+const timber = oak.mat({ dye: '#886646', tile: 1.8, roughness: .56 });
+const floor = deck.mat({ dye: '#b59b7b', tile: 1.6 });
+const bronze = new THREE.MeshStandardMaterial({ color: '#42382d', metalness: .78, roughness: .38 });
+const railGlass = glassy({}, { thick: .012 });
+const set = new THREE.Group();
+set.name = 'Villa terrace and architectural details';
+S.add(set);
+
+function block(name, w, h, d, at, material, r = .008, parent = set) {
+  const part = mesh(metres(rbox(w, h, d, r)), material, at);
+  part.name = name;
+  part.castShadow = true;
+  part.receiveShadow = true;
+  parent.add(part);
+  return part;
+}
+
+const main = house({
+  at: [.15, 0, 0], w: 11.7, d: 6.6, floors: 1, base: .24, fh: 3.06,
+  roof: 'flat', over: .12, wall: limestone, stone: limestone, trim: ivory,
+  door: timber, frame: '#42382d', roofMat: roof, floorMat: floor, glow: .68,
+  open: {
+    front: [
+      { x: -3.65, y: .04, w: 2.85, h: 2.56, f: 0, type: 'slide' },
+      { x: -.14, y: .04, w: 3.55, h: 2.56, f: 0, type: 'slide' },
+      { x: 3.45, y: .04, w: 2.17, h: 2.56, f: 0, type: 'glass' }
+    ],
+    right: [{ x: -.55, y: .12, w: 2.45, h: 2.38, type: 'glass' }],
+    back: [{ x: -2, y: .12, w: 3, h: 2.35, type: 'glass' }]
+  }
+});
+main.name = 'Limestone ground floor';
+const upper = house({
+  at: [-1.26, 3.3, -.7], w: 9.95, d: 5.25, floors: 1, base: 0, fh: 2.82,
+  roof: 'flat', over: .25, wall: ivory, trim: ivory, roofMat: roof,
+  door: timber, frame: '#42382d', floorMat: floor, glow: .5,
+  open: {
+    front: [
+      { x: -2.54, y: .09, w: 3.08, h: 2.28, f: 0, type: 'slide' },
+      { x: 1.48, y: .09, w: 3.7, h: 2.28, f: 0, type: 'slide' }
+    ],
+    right: [{ x: .04, y: .6, w: 2.25, h: 1.63, type: 'window' }],
+    left: [{ x: -.26, y: .65, w: 1.9, h: 1.58, type: 'window' }]
+  }
+});
+upper.name = 'Cantilevered white upper storey';
+S.add(main, upper);
+
+block('Balcony fascia', 10.19, .2, 1.71, [-.84, 3.28, 2.56], ivory, .016);
+block('Balcony limestone finish', 10.1, .038, 1.55, [-.84, 3.396, 2.59], paving);
+const frontZ = 3.32;
+const glassY = 3.91;
+for (let i = 0; i < 7; i++) {
+  const x = -5.83 + i * 1.66;
+  block('Bronze balcony stanchion', .031, .99, .036, [x, glassY, frontZ], bronze);
+  if (i < 6) block('Low-iron balcony glass', 1.611, .917, .014, [x + .83, glassY, frontZ], railGlass, .002).castShadow = false;
+}
+block('Continuous balcony handrail', 10.01, .038, .043, [-.85, 4.409, frontZ], bronze);
+for (const x of [-5.83, 4.13]) {
+  block('Balcony return glazing', .014, .917, 1.29, [x, glassY, 2.65], railGlass, .002).castShadow = false;
+  block('Return handrail', .044, .038, 1.37, [x, 4.409, 2.65], bronze);
+  block('Return stanchion', .034, .99, .036, [x, glassY, 1.98], bronze);
+}
+for (let i = 0; i < 9; i++) {
+  block('Vertical oak sun fin', .049, 2.32, .23, [1.96 + .176 * i, 4.584, 2.04], timber);
+}
+for (const y of [3.43, 5.72]) block('Sun screen mounting rail', 1.52, .039, .09, [2.67, y, 1.995], bronze);
+
+const warm = new THREE.MeshStandardMaterial({ color: '#fff1d3', emissive: '#ffcf91', emissiveIntensity: 4 });
+for (const x of [-4.2, -1.75, .7, 3.15]) {
+  block('Recessed soffit bezel', .128, .016, .128, [x, 3.172, 3.19], bronze);
+  block('Recessed soffit diffuser', .079, .012, .079, [x, 3.16, 3.19], warm);
+  const light = new THREE.PointLight('#ffdaaf', 4.5, 3.3, 2);
+  light.position.set(x, 3.1, 3.19);
+  set.add(light);
+}
+
+const water = pool(S, { w: 8.8, d: 3.8, at: [0, .15, 6.65] });
+water.name = 'Rectangular swimming pool';
+S.add(water);
+function terrace(name, x0, x1, z0, z1) {
+  return block(name, x1 - x0, .15, z1 - z0,
+    [(x0 + x1) / 2, .075, (z0 + z1) / 2], paving, .014);
+}
+terrace('Terrace beneath balcony', -7.35, 7.3, 3.3, 4.75);
+terrace('West pool surround', -7.35, -4.4, 4.75, 8.55);
+terrace('East pool surround', 4.4, 7.3, 4.75, 8.55);
+terrace('Pool apron', -7.35, 7.3, 8.55, 10.18);
+terrace('Garden step', -6.9, 6.85, 10.18, 10.57).position.y = .008;
+terrace('Side terrace', 6.02, 7.3, -1.6, 3.3);
+for (let i = 0; i < 6; i++) {
+  block('Garden path paver', .95, .07, .64, [5.72 + i * .19, .027, 11.03 + i * .82], paving, .016);
+}
+
+S.add(
+  sofa.make({ at: [-3.1, .245, -.95], ry: .37, w: 2.25 }),
+  lowTable.make({ at: [-2.84, .245, .42], w: .88 }),
+  vase.make({ at: [-2.66, .246, 2.75], h: .36 }),
+  lounge.make({ at: [5.59, .152, 4.91], ry: -1.29 }),
+  lounge.make({ at: [5.91, .152, 6.47], ry: -1.29 }),
+  planter.make({ at: [6.68, .151, 3.82], w: .44 }),
+  wateringCan.make({ at: [6.97, .151, 3.91], ry: .32 })
+);
+block('Poolside oak table top', .38, .039, .38, [5.74, .52, 5.75], timber, .026);
+for (const x of [5.61, 5.87]) for (const z of [5.62, 5.88]) {
+  block('Side table leg', .026, .352, .026, [x, .327, z], bronze);
+}
+const towel = linen.mat({ dye: '#826955', tile: .34, tri: true });
+block('Folded linen pool towel', .243, .042, .159, [5.76, .56, 5.75], towel, .018).rotation.y = -.14;
+
+block('West garden retaining wall', .36, .68, 9.2, [-7.58, .34, 4.64], limestone, .022);
+block('Retaining wall cap', .42, .067, 9.24, [-7.58, .698, 4.64], paving, .012);
+const olives = [
+  [-9.5, 5.4, 1.06], [-9, -.65, 1.24], [9.25, -1.9, 1.22],
+  [11.3, -5.5, 1.03], [-10.7, -7.6, 1.18], [4.8, -9.3, 1.25],
+  [0, -10.4, .96], [-5.5, -11.3, 1.22]
+].map(([x, z, s]) => ({ x, z, y: 0, s, ry: random() * Math.PI * 2 }));
+const planting = [];
+for (let i = 0; i < 33; i++) {
+  const west = i < 18;
+  planting.push({
+    x: west ? -8.16 - random() * 1.35 : 7.77 + random() * 2,
+    z: west ? -2 + random() * 12.8 : -2.8 + random() * 12.9,
+    y: 0, s: .28 + random() * .35, ry: random() * Math.PI * 2
+  });
+}
+S.add(
+  forest(S, 'olive', olives, { seed: 942 }),
+  forest(S, 'bush', planting, { seed: 942 }),
+  meadow(S, {
+    area: 78, h: .105, seed: 942,
+    skip: (x, z) => (x > -7.9 && x < 7.5 && z > -3.6 && z < 10.65) ||
+      (z >= 10.65 && z < 16 && Math.abs(x - (5.72 + (z - 11.03) * .23)) < .62)
+  })
+);
+
+const guest = woman.make({ at: [-5.64, .152, 4.24], ry: .62, clip: 'idle' });
+S.add(guest);
+S.onFrame((t, dt) => guest.update(dt));
+
+const poolside = () => S.flyTo([-5.82, 1.65, 9.71], [-.65, 2.4, 2.85], 1.65);
+S.on('tap', e => { if (e.hit(water)) poolside(); });
+S.bar({
+  'Villa view': () => S.flyTo(arrival, composition, 1.65),
+  'Poolside': poolside
+});
+
+bounce(S, { box: [[-8.7, .1, -4], [8, 6.55, 10.6]], n: 90, reflect: [1, 1, 4.15] });
+</script>
+</body>
+</html>

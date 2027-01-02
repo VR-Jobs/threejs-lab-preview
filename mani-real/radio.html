@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一台胡桃木复古收音机，旋钮可以转动，拨一下开关就会亮起暖黄色的刻度灯。</title>
+<!-- Manifest Real kit 1.0.0. How to edit this scene: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/GUIDE.txt  Sources of models, photos and materials: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/CREDITS.md -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}#ld{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#fff;animation:ld 1s linear infinite}@keyframes ld{to{transform:rotate(1turn)}}</style>
+<script>addEventListener('m3d:edit-mode',e=>{window.__mkEdit=!!e.detail?.editing});
+// a file did not arrive: load the page once more, then offer a button
+{const fail=()=>{if(window.__M3D_EDITOR__?.ready)return;if(!history.state?.mkr){history.replaceState({mkr:1},'');setTimeout(()=>location.reload(),500);return}const d=document.getElementById('ld');if(d)d.outerHTML='<button id="ld" style="animation:none;background:#fff;border:0;color:#111;font:22px/34px sans-serif" onclick="location.reload()" aria-label="reload">↻</button>'};
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||/failed to fetch|load failed|networkerror|importing a module/i.test(e.message||''))fail()},true)}
+for(const [r,l] of [['modulepreload',"three/three.module.min.js three/three.core.min.js kit/kit.js kit/glsl.js kit/engine.js kit/set.js kit/real.js kit/thin.js kit/props.js kit/sdf.js kit/car.js kit/building.js kit/ik.js kit/gi.js kit/shape.js real/hdri/loft.js real/tex/oak.js real/tex/wood-grey.js real/tex/linen.js real/tex/brushed.js real/model/spectacles.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/controls/OrbitControls.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/lights/RectAreaLightUniformsLib.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/loaders/GLTFLoader.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/BufferGeometryUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/libs/meshopt_decoder.module.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/SkeletonUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/geometries/RoundedBoxGeometry.js"],['preload',"real/hdri/loft-b.webp real/hdri/loft-g.webp real/tex/oak-c.webp real/tex/oak-n.webp real/tex/oak-m.webp real/tex/wood-grey-c.webp real/tex/wood-grey-n.webp real/tex/wood-grey-m.webp real/tex/linen-c.webp real/tex/linen-n.webp real/tex/linen-m.avif real/tex/brushed-c.webp real/tex/brushed-n.webp real/tex/brushed-m.webp real/model/spectacles.glb"]])for(const u of l.split(' '))if(u){const e=document.createElement('link');e.rel=r;if(r==='preload')e.as='fetch';e.crossOrigin='anonymous';e.href=new URL(u,"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/");document.head.append(e)}</script>
+<script type="importmap">{"imports":{"three":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/three/three.module.min.js","three/addons/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/","kit":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/kit.js","kit/audio":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/audio.js","kit/books":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/books.js","kit/building":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/building.js","kit/car":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/car.js","kit/depth":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/depth.js","kit/gi":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/gi.js","kit/glsl":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/glsl.js","kit/grass":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/grass.js","kit/ik":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ik.js","kit/labels":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/labels.js","kit/land":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/land.js","kit/office":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/office.js","kit/particles":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/particles.js","kit/phys":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/phys.js","kit/pinyin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/pinyin.js","kit/props":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/props.js","kit/real":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/real.js","kit/ribbon":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ribbon.js","kit/room":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/room.js","kit/sdf":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sdf.js","kit/street":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/street.js","kit/thin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/thin.js","kit/town":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/town.js","kit/tree":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/tree.js","kit/volume":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/volume.js","kit/walk":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/walk.js","kit/sky":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sky.js","kit/house":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/house.js","kit/set":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/set.js","kit/shape":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/shape.js","real/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/real/"}}</script>
+</head>
+<body>
+<i id="ld"></i>
+<script type="module">
+// 一台胡桃木复古收音机，旋钮可以转动，拨一下开关就会亮起暖黄色的刻度灯。
+import { createStage, THREE, rng, damp, clamp } from 'kit';
+import { mesh, rbox } from 'kit/props';
+import { dof, metres } from 'kit/real';
+import { tabletop } from 'kit/set';
+import { loft, lathe, tube, panel, print } from 'kit/shape';
+import loftSky from 'real/hdri/loft.js';
+import oak from 'real/tex/oak.js';
+import walnut from 'real/tex/wood-grey.js';
+import linen from 'real/tex/linen.js';
+import brushed from 'real/tex/brushed.js';
+import spectacles from 'real/model/spectacles.js';
+
+const S = createStage({
+  eye: [.46, .34, .76], look: [.008, .113, 0], fov: 31,
+  near: .01, minDist: .36, maxDist: 1.9,
+  hint: '点拨杆开灯；点旋钮的左半边或右半边，向不同方向旋转'
+});
+tabletop(S, { size: .43, top: oak, sky: loftSky, rot: 2.14 });
+S.o.meter = { key: .17, min: .78, max: 1.6 };
+S.o.bloom = .28;
+
+const random = rng(863);
+const wood = walnut.mat({ dye: '#80573e', roughness: .41, tile: .48, tri: true });
+const edgeWood = walnut.mat({ dye: '#4f3022', roughness: .48, tile: .38, tri: true });
+const brass = brushed.mat({ color: '#c8a77a', roughness: .38, tile: .28 });
+const dark = new THREE.MeshStandardMaterial({ color: '#201715', roughness: .62 });
+const rubber = new THREE.MeshStandardMaterial({ color: '#211e1b', roughness: .89 });
+const ivory = new THREE.MeshPhysicalMaterial({ color: '#c9b48b', roughness: .36, clearcoat: .57 });
+const inset = new THREE.MeshStandardMaterial({ color: '#392c23', roughness: .68 });
+const red = new THREE.MeshStandardMaterial({ color: '#b15431', roughness: .39 });
+const cloth = linen.mat({ dye: '#ac9272', roughness: .91, bump: 1.55, tile: .085 });
+const radio = new THREE.Group();
+radio.name = '远声 R-58 · 胡桃木收音机';
+radio.rotation.y = -.055;
+S.add(radio);
+
+function box(parent, name, w, h, d, r, mat, at) {
+  const p = mesh(metres(rbox(w, h, d, r)), mat, at);
+  p.name = name;
+  parent.add(p);
+  return p;
+}
+function turned(parent, name, profile, mat, at) {
+  const p = mesh(metres(lathe(profile).rotateX(Math.PI / 2)), mat, at);
+  p.name = name;
+  parent.add(p);
+  return p;
+}
+const cabinet = mesh(metres(loft([
+  [-.096, .197, .105, 0, 0, 8],
+  [-.091, .207, .112, 0, 0, 8],
+  [-.080, .213, .116, 0, 0, 8],
+  [.078, .213, .116, 0, 0, 8],
+  [.092, .210, .114, 0, 0, 8],
+  [.100, .203, .108, 0, 0, 8]
+], { along: 'z' })), wood, [0, .128, 0]);
+cabinet.name = '圆角胡桃木贴皮箱体';
+radio.add(cabinet);
+for (const x of [-.164, .164]) for (const z of [-.065, .065]) {
+  box(radio, '橡胶脚垫', .035, .014, .035, .004, rubber, [x, .007, z]);
+}
+box(radio, '深色木质前缘', .408, .217, .014, .028, edgeWood, [0, .128, .098]);
+box(radio, '前面板底衬', .386, .194, .009, .019, dark, [0, .128, .107]);
+const trim = mesh(metres(panel(.383, .190, .005, {
+  r: .017, bevel: .0008, holes: [[0, .051, .356, .064, .009], [-.065, -.038, .226, .103, .011], [.120, -.038, .125, .103, .011]]
+})), brass, [0, .128, .114]);
+trim.name = '香槟色金属面框';
+radio.add(trim);
+
+box(radio, '织物扬声器网罩', .227, .105, .006, .010, cloth, [-.065, .090, .113]);
+for (const y of [.057, .082, .107, .132]) {
+  box(radio, '网罩横向饰条的阴缝', .215, .005, .004, .0015, edgeWood, [-.065, y, .117]);
+  box(radio, '拉丝金属横向饰条', .212, .0028, .0032, .0011, brass, [-.065, y + .0004, .120]);
+}
+box(radio, '铭牌底座', .067, .019, .0035, .002, brass, [-.068, .095, .123]);
+const badge = print(.061, .014, (c, W, H) => {
+  c.fillStyle = '#38291f'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#efdbb1'; c.font = `bold ${H * .66}px serif`;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('远 声', W * .37, H * .53);
+  c.font = `${H * .39}px sans-serif`; c.fillText('R–58', W * .80, H * .54);
+});
+badge.position.set(-.068, .095, .125); radio.add(badge);
+
+box(radio, '调谐窗黑色内框', .358, .066, .004, .009, inset, [0, .179, .112]);
+function dialFace(lit) {
+  const p = print(.342, .056, (c, W, H) => {
+    const g = c.createLinearGradient(0, 0, W, H * .6);
+    const stops = lit ? ['#795030', '#b58349', '#936132', '#644226'] : ['#322820', '#43362b', '#3b3026', '#2c241e'];
+    stops.forEach((s, i) => g.addColorStop(i / 3, s));
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = lit ? '#ead1a0' : '#af9a7b'; c.fillStyle = c.strokeStyle;
+    c.lineWidth = Math.max(1, H * .012);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const bands = [
+      { label: 'FM', y: .39, values: ['88', '92', '96', '100', '104', '108'], unit: 'MHz' },
+      { label: 'AM', y: .77, values: ['54', '65', '80', '100', '130', '160'], unit: '×10 kHz' }
+    ];
+    for (const b of bands) {
+      const y = H * b.y;
+      c.beginPath(); c.moveTo(W * .12, y); c.lineTo(W * .92, y); c.stroke();
+      c.font = `600 ${H * .14}px sans-serif`; c.fillText(b.label, W * .061, y - H * .025);
+      c.font = `${H * .115}px sans-serif`; c.fillText(b.unit, W * .954, y - H * .13);
+      for (let i = 0; i <= 50; i++) {
+        const x = W * (.12 + .80 * i / 50);
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + H * (i % 10 ? .055 : .096)); c.stroke();
+        if (!(i % 10)) {
+          c.font = `${H * .145}px sans-serif`; c.fillText(b.values[i / 10], x, y - H * .115);
+        }
+      }
+    }
+  }, { glow: lit ? .38 : 0 });
+  p.position.set(0, .179, .1151);
+  p.name = lit ? '透光刻度盘' : '未点亮的刻度盘';
+  radio.add(p); return p;
+}
+const dialOff = dialFace(false);
+const dialOn = dialFace(true);
+dialOn.visible = false;
+
+const needle = new THREE.Group(); needle.name = '联动调谐指针'; radio.add(needle);
+needle.position.set(-.045, .178, .1164);
+box(needle, '珊瑚红指针', .00155, .049, .001, .0004, red, [0, 0, 0]);
+box(needle, '指针滑座', .0068, .004, .0013, .0007, ivory, [0, .025, 0]);
+const glass = new THREE.MeshPhysicalMaterial({
+  color: '#f1dfbb', transparent: true, opacity: .085, roughness: .18,
+  clearcoat: 1, clearcoatRoughness: .16, depthWrite: false
+});
+const lens = box(radio, '刻度窗玻璃', .350, .059, .002, .007, glass, [0, .179, .119]);
+lens.renderOrder = 3;
+
+box(radio, '酚醛树脂控制板', .126, .103, .006, .010, dark, [.120, .090, .114]);
+const legend = print(.111, .087, (c, W, H) => {
+  c.fillStyle = '#2b211c'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#dbc6a0'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `600 ${H * .08}px sans-serif`;
+  c.fillText('音 量', W * .22, H * .16); c.fillText('调 谐', W * .78, H * .16);
+  c.font = `${H * .065}px sans-serif`;
+  c.fillText('关', W * .29, H * .82); c.fillText('开', W * .71, H * .82);
+});
+legend.position.set(.120, .090, .1172); radio.add(legend);
+
+function knob(x, title) {
+  const ring = turned(radio, `${title}轴座`, [[0, 0], [.021, 0], [.022, .0015], [.021, .003], [0, .003]], brass, [x, .092, .1176]);
+  const pivot = new THREE.Group(); pivot.position.set(x, .092, .121);
+  pivot.name = title; radio.add(pivot);
+  turned(pivot, '酚醛旋钮裙边', [[0, 0], [.020, 0], [.020, .004], [.018, .006], [.017, .015], [.0152, .019], [0, .019]], inset, [0, 0, 0]);
+  turned(pivot, '阳极氧化铝圆帽', [[0, .017], [.0148, .017], [.0152, .018], [.0138, .0205], [0, .0207]], brass, [0, 0, 0]);
+  const knurl = new THREE.InstancedMesh(rbox(.0015, .002, .011, .0005), dark, 42);
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < 42; i++) {
+    const a = i * 2 * Math.PI / 42;
+    knurl.setMatrixAt(i, m.makeRotationZ(a).setPosition(-Math.sin(a) * .0176, Math.cos(a) * .0176, .0091));
+  }
+  knurl.castShadow = true; pivot.add(knurl);
+  box(pivot, '象牙色旋钮标线', .0014, .0083, .0009, .00035, ivory, [0, .009, .021]);
+  return { pivot, ring };
+}
+const volume = knob(.089, '音量旋钮');
+const tuning = knob(.151, '调谐旋钮');
+
+turned(radio, '电源开关锁紧环', [[0, 0], [.008, 0], [.008, .002], [.007, .003], [0, .003]], brass, [.120, .062, .1178]);
+const power = new THREE.Group();
+power.name = '电源拨杆'; power.position.set(.120, .062, .121);
+radio.add(power);
+power.add(mesh(tube([[0, 0, 0], [0, 0, .013], [0, 0, .018]], .0023), brass));
+box(power, '拨杆绝缘帽', .006, .006, .008, .0025, ivory, [0, 0, .018]);
+const jewelMat = new THREE.MeshPhysicalMaterial({
+  color: '#76321d', emissive: '#ff8b34', emissiveIntensity: 0, roughness: .25, clearcoat: .8
+});
+turned(radio, '琥珀指示灯铜圈', [[0, 0], [.0049, 0], [.0049, .002], [0, .002]], brass, [.120, .122, .118]);
+const jewel = mesh(new THREE.SphereGeometry(.0036, 24, 16), jewelMat, [.120, .122, .1202]);
+jewel.scale.z = .61; radio.add(jewel);
+const spill = new THREE.PointLight('#ffb563', 0, .24, 2);
+spill.position.set(0, .18, .146); radio.add(spill);
+
+box(radio, '背部纤维板', .389, .183, .008, .013, inset, [0, .129, -.097]);
+const slots = new THREE.InstancedMesh(rbox(.034, .0043, .0008, .0015), dark, 36);
+const ventMatrix = new THREE.Matrix4();
+for (let i = 0; i < 36; i++) {
+  ventMatrix.makeTranslation((i % 6 - 2.5) * .047, .121 + Math.floor(i / 6) * .012, -.1015);
+  slots.setMatrixAt(i, ventMatrix);
+}
+radio.add(slots);
+for (const x of [-.176, .176]) for (const y of [.056, .201]) {
+  turned(radio, '一字槽背板螺丝', [[0, -.002], [.003, -.002], [.003, 0], [0, 0]], brass, [x, y, -.103]);
+  box(radio, '螺丝槽', .0038, .00055, .00065, .0002, dark, [x, y, -.1034]);
+}
+
+const log = print(.114, .078, (c, W, H) => {
+  c.fillStyle = '#e0d1ab'; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1600; i++) {
+    c.fillStyle = random() < .5 ? '#311b0d12' : '#fff4d428';
+    c.fillRect(random() * W, random() * H, 1 + random() * 3, 1 + random() * 2);
+  }
+  c.fillStyle = '#493e32'; c.font = `bold ${H * .15}px serif`; c.fillText('电 台 记 录', W * .10, H * .25);
+  c.strokeStyle = '#a1947d'; c.lineWidth = 1;
+  for (let i = 0; i < 4; i++) {
+    const y = (.35 + i * .153) * H;
+    c.beginPath(); c.moveTo(W * .085, y); c.lineTo(W * .91, y); c.stroke();
+  }
+  c.fillStyle = '#555e68'; c.font = `italic ${H * .14}px serif`;
+  c.fillText('FM  92.4', W * .15, H * .48); c.fillText('FM  101.6', W * .15, H * .64);
+});
+log.rotation.set(-Math.PI / 2, 0, -.19); log.position.set(.226, .0017, .177);
+S.add(log, spectacles.make({ at: [-.213, 0, .176], ry: -.46 }));
+
+function tapZones(k) {
+  return [-1, 1].map(side => {
+    const zone = box(radio, '旋钮点击区', .020, .042, .004, .001,
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }),
+      [k.pivot.position.x + side * .0102, .092, .144]);
+    zone.castShadow = false;
+    return zone;
+  });
+}
+const volumeZones = tapZones(volume), tuningZones = tapZones(tuning);
+const powerZone = box(radio, '电源点击区', .031, .023, .009, .002,
+  new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), [.120, .062, .147]);
+powerZone.castShadow = false;
+
+let on = false, light = 0, level = .36, station = .34, v = level, f = station;
+S.on('tap', e => {
+  if (e.hit([powerZone, power, jewel])) { on = !on; return; }
+  if (e.hit(volumeZones[0])) level = clamp(level - .13, 0, 1);
+  else if (e.hit(volumeZones[1])) level = clamp(level + .13, 0, 1);
+  else if (e.hit(tuningZones[0])) station = clamp(station - .075, 0, 1);
+  else if (e.hit(tuningZones[1])) station = clamp(station + .075, 0, 1);
+});
+S.onFrame((t, dt) => {
+  v = damp(v, level, 13, dt); f = damp(f, station, 13, dt);
+  light = damp(light, on ? 1 : 0, on ? 5 : 10, dt);
+  volume.pivot.rotation.z = 2.30 - v * 4.60;
+  tuning.pivot.rotation.z = 2.45 - f * 4.90;
+  needle.position.x = -.130 + f * .273;
+  power.rotation.y = damp(power.rotation.y, on ? .59 : -.59, 20, dt);
+  jewelMat.emissiveIntensity = 4.5 * light;
+  spill.intensity = light * .15;
+  dialOn.visible = light > .32;
+  dialOff.visible = !dialOn.visible;
+});
+const focus = new THREE.Vector3(0, .132, .102);
+dof(S, { focus: () => S.camera.position.distanceTo(focus), f: .016, blur: 7 });
+</script>
+</body>
+</html>

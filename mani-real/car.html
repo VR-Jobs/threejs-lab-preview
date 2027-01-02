@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一辆红色跑车停在展厅中央，点击车身可以开关大灯。</title>
+<!-- Manifest Real kit 1.0.0. How to edit this scene: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/GUIDE.txt  Sources of models, photos and materials: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/CREDITS.md -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}#ld{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#fff;animation:ld 1s linear infinite}@keyframes ld{to{transform:rotate(1turn)}}</style>
+<script>addEventListener('m3d:edit-mode',e=>{window.__mkEdit=!!e.detail?.editing});
+// a file did not arrive: load the page once more, then offer a button
+{const fail=()=>{if(window.__M3D_EDITOR__?.ready)return;if(!history.state?.mkr){history.replaceState({mkr:1},'');setTimeout(()=>location.reload(),500);return}const d=document.getElementById('ld');if(d)d.outerHTML='<button id="ld" style="animation:none;background:#fff;border:0;color:#111;font:22px/34px sans-serif" onclick="location.reload()" aria-label="reload">↻</button>'};
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||/failed to fetch|load failed|networkerror|importing a module/i.test(e.message||''))fail()},true)}
+for(const [r,l] of [['modulepreload',"three/three.module.min.js three/three.core.min.js kit/kit.js kit/glsl.js kit/engine.js kit/room.js kit/real.js kit/thin.js kit/props.js kit/sdf.js kit/car.js kit/building.js kit/ik.js kit/gi.js kit/shape.js real/tex/plaster.js real/hdri/city.js real/tex/terrazzo.js real/tex/slate.js real/tex/oak.js real/model/bench.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/controls/OrbitControls.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/lights/RectAreaLightUniformsLib.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/loaders/GLTFLoader.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/BufferGeometryUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/libs/meshopt_decoder.module.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/SkeletonUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/geometries/RoundedBoxGeometry.js"],['preload',"real/tex/plaster-c.webp real/tex/plaster-n.avif real/tex/plaster-m.webp real/hdri/city-b.webp real/hdri/city-g.webp real/tex/terrazzo-c.webp real/tex/terrazzo-n.webp real/tex/terrazzo-m.webp real/tex/slate-c.webp real/tex/slate-n.avif real/tex/slate-m.avif real/tex/oak-c.webp real/tex/oak-n.webp real/tex/oak-m.webp real/model/bench.glb"]])for(const u of l.split(' '))if(u){const e=document.createElement('link');e.rel=r;if(r==='preload')e.as='fetch';e.crossOrigin='anonymous';e.href=new URL(u,"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/");document.head.append(e)}</script>
+<script type="importmap">{"imports":{"three":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/three/three.module.min.js","three/addons/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/","kit":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/kit.js","kit/audio":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/audio.js","kit/books":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/books.js","kit/building":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/building.js","kit/car":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/car.js","kit/depth":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/depth.js","kit/gi":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/gi.js","kit/glsl":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/glsl.js","kit/grass":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/grass.js","kit/ik":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ik.js","kit/labels":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/labels.js","kit/land":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/land.js","kit/office":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/office.js","kit/particles":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/particles.js","kit/phys":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/phys.js","kit/pinyin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/pinyin.js","kit/props":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/props.js","kit/real":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/real.js","kit/ribbon":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ribbon.js","kit/room":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/room.js","kit/sdf":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sdf.js","kit/street":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/street.js","kit/thin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/thin.js","kit/town":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/town.js","kit/tree":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/tree.js","kit/volume":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/volume.js","kit/walk":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/walk.js","kit/sky":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sky.js","kit/house":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/house.js","kit/set":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/set.js","kit/shape":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/shape.js","real/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/real/"}}</script>
+</head>
+<body>
+<i id="ld"></i>
+<script type="module">
+// 一辆红色跑车停在展厅中央，点击车身可以开关大灯。
+import { createStage, THREE } from 'kit';
+import { car } from 'kit/car';
+import { bounce } from 'kit/gi';
+import { rbox } from 'kit/props';
+import { metres } from 'kit/real';
+import { room } from 'kit/room';
+import { print } from 'kit/shape';
+import city from 'real/hdri/city.js';
+import terrazzo from 'real/tex/terrazzo.js';
+import plaster from 'real/tex/plaster.js';
+import slate from 'real/tex/slate.js';
+import oak from 'real/tex/oak.js';
+import bench from 'real/model/bench.js';
+
+const eye = [4.45, 1.62, 5.35];
+const look = [0.02, 0.89, -0.38];
+const S = createStage({
+  eye, look, fov: 38, near: .05, far: 100, minDist: 2.55, maxDist: 10,
+  shadowSize: 8, hint: '点击车身开关大灯，拖动查看不同角度'
+});
+S.o.meter = { key: .17, min: .8, max: 1.65 };
+S.o.bloom = .32;
+
+S.add(room(S, {
+  w: 13.4, d: 13.2, h: 4.25, open: 'front',
+  floor: terrazzo.mat({ dye: '#b4b1aa', tile: 1.9, roughness: .32, bump: .12 }),
+  wall: plaster, wallColor: '#dedbd4', ceil: '#e1dfd8', skirt: '#5a5853',
+  sky: city, k: .72, gi: false,
+  windows: [
+    { side: 'left', x: -3.8, y: .46, w: 2.4, h: 3.25 },
+    { side: 'left', x: -.91, y: .46, w: 2.4, h: 3.25 },
+    { side: 'left', x: 1.98, y: .46, w: 2.4, h: 3.25 },
+    { side: 'left', x: 4.87, y: .46, w: 2.4, h: 3.25 }
+  ]
+}));
+
+const noir = new THREE.MeshStandardMaterial({ color: '#252725', metalness: .63, roughness: .38 });
+const edge = new THREE.MeshStandardMaterial({ color: '#ada69b', metalness: .85, roughness: .29 });
+const luminous = new THREE.MeshStandardMaterial({
+  color: '#fff7ec', emissive: '#fff0da', emissiveIntensity: 4.3, roughness: .28
+});
+const deck = slate.mat({ dye: '#525653', tile: 1.25, roughness: .47, bump: .15 });
+const wood = oak.mat({ dye: '#705745', tile: 1, roughness: .59 });
+const block = (parent, w, h, d, rad, mat, x, y, z) => {
+  const obj = new THREE.Mesh(metres(rbox(w,h,d,rad)), mat);
+  obj.position.set(x,y,z);
+  obj.castShadow = obj.receiveShadow = true;
+  parent.add(obj);
+  return obj;
+};
+
+const pavilion = new THREE.Group();
+pavilion.name = '展厅陈设';
+S.add(pavilion);
+const podium = new THREE.Group();
+podium.name = '薄边石材展台';
+pavilion.add(podium);
+podium.rotation.y = -.06;
+block(podium, 5.76, .048, 2.99, .022, noir, 0, .024, 0);
+block(podium, 5.78, .014, 3.01, .006, edge, 0, .054, 0);
+block(podium, 5.76, .024, 2.99, .01, deck, 0, .071, 0);
+
+const coupe = car('#a20823', { type: 'sport', lod: 0, dirt: .015 });
+coupe.name = '绯红双门跑车';
+coupe.position.y = .083;
+podium.add(coupe);
+
+const backdrop = plaster.mat({ dye: '#444844', tile: 1.8, roughness: .8, bump: .23 });
+block(pavilion, 12.95, 3.84, .14, .018, backdrop, 0, 1.92, -6.45);
+block(pavilion, 12.95, .08, .10, .008, noir, 0, .04, -6.34);
+const slats = new THREE.InstancedMesh(metres(rbox(.051,3.73,.092,.004)), wood, 53);
+const matrix = new THREE.Matrix4();
+for (let i = 0; i < 53; i++) slats.setMatrixAt(i, matrix.makeTranslation(1.36 + .096*i, 1.925, -6.33));
+slats.instanceMatrix.needsUpdate = true;
+slats.castShadow = slats.receiveShadow = true;
+pavilion.add(slats);
+
+const marque = print(3.3, .79, (ctx, w, h) => {
+  ctx.fillStyle = '#f1e9dc';
+  ctx.textBaseline = 'middle';
+  ctx.font = `500 ${h*.36}px sans-serif`;
+  ctx.fillText('R O S S O', w*.045, h*.36);
+  ctx.fillStyle = '#c5b6a4';
+  ctx.font = `400 ${h*.14}px sans-serif`;
+  ctx.fillText('C O U P É   /   D E S I G N   S T U D I O', w*.05, h*.71);
+});
+marque.position.set(-3.48, 2.48, -6.367);
+S.add(marque);
+
+const seat = bench.pieces()[0].make({ w: 1.75, at: [4.52, 0, -4.6], ry: -.18 });
+S.add(seat);
+
+const stand = new THREE.Group();
+stand.name = '车型说明牌';
+stand.position.set(2.91, 0, 1.65);
+stand.rotation.y = .24;
+pavilion.add(stand);
+block(stand, .3, .019, .24, .01, noir, 0, .0095, 0);
+block(stand, .036, .68, .043, .004, noir, 0, .345, 0);
+const plaque = new THREE.Group();
+plaque.position.set(0, .699, .004);
+plaque.rotation.x = -.57;
+stand.add(plaque);
+block(plaque, .34, .215, .02, .009, noir, 0, 0, 0);
+const label = print(.314, .189, (ctx,w,h) => {
+  ctx.fillStyle = '#262826';
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = '#dc5261';
+  ctx.fillRect(w*.09,h*.15,w*.095,h*.023);
+  ctx.fillStyle = '#f1eee6';
+  ctx.font = `600 ${h*.18}px sans-serif`;
+  ctx.fillText('ROSSO  /  01', w*.09, h*.46);
+  ctx.font = `400 ${h*.095}px sans-serif`;
+  ctx.fillText('绯红双门跑车', w*.09, h*.70);
+});
+label.position.z = .011;
+plaque.add(label);
+
+// 两条悬吊灯带在车漆上留下连续的轮廓高光。
+for (const z of [-1.85, 1.25]) {
+  block(pavilion, 6.6, .064, .28, .019, noir, -.22, 3.75, z);
+  const diffuser = block(pavilion, 6.52, .012, .237, .006, luminous, -.22, 3.712, z);
+  diffuser.castShadow = false;
+  for (const x of [-2.92, 2.49]) {
+    block(pavilion, .009, .47, .009, .002, noir, x, 4.014, z);
+    block(pavilion, .048, .027, .048, .007, noir, x, 4.222, z);
+  }
+}
+function spot(from, to, intensity, angle, color, shadows = false) {
+  const l = new THREE.SpotLight(color, intensity, 14, angle, .68, 2);
+  l.position.set(...from);
+  l.target.position.set(...to);
+  l.castShadow = shadows;
+  if (shadows) {
+    l.shadow.mapSize.set(1024, 1024);
+    l.shadow.camera.near = .35;
+    l.shadow.bias = -.00025;
+    l.shadow.normalBias = .013;
+  }
+  S.add(l,l.target);
+  return l;
+}
+for (const [x,z,aimX,k,angle,shadow] of [
+  [-2.4,2.68,-1.25,150,.55,false],
+  [2.4,2.68,1.05,195,.48,true],
+  [-2.4,-2.78,-1.25,200,.5,true],
+  [2.4,-2.78,1.1,150,.51,false]
+]) {
+  const from = [x,3.99,z];
+  const aim = [aimX,.62,0];
+  const light = spot(from,aim,k,angle,z < 0 ? '#fff0dc' : '#fffaf2',shadow && !S.mobile);
+  const head = new THREE.Group();
+  head.position.copy(light.position);
+  head.lookAt(light.target.position);
+  pavilion.add(head);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(.067,.071,.16,32).rotateX(Math.PI/2), noir);
+  head.add(barrel);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(.058,32), luminous);
+  lens.position.z = .081;
+  head.add(lens);
+  block(pavilion,.021,.19,.021,.003,noir,x,4.103,z);
+}
+for (const z of [-2.78,2.68]) block(pavilion,6.65,.035,.048,.006,noir,0,4.215,z);
+spot([-3.5,4.07,-4.7],[-3.5,2.32,-6.32],65,.79,'#ffe9cd');
+spot([3.25,4.07,-4.6],[3.25,1.78,-6.26],75,.84,'#ffe9cd');
+
+let headlamps = false;
+function toggleLights() {
+  headlamps = !headlamps;
+  coupe.lights({ head: headlamps ? 1 : 0, brake: headlamps ? .22 : 0 });
+  S.toast(headlamps ? '大灯已开启' : '大灯已关闭');
+}
+S.on('tap', e => { if (e.hit(coupe)) toggleLights(); });
+S.bar({
+  '展厅全景': () => S.flyTo(eye, look, 1.45),
+  '车头近看': () => S.flyTo([4.25, 1.21, 2.26], [.62, .66, 0], 1.45),
+  '侧面线条': () => S.flyTo([.2, 1.38, 6.68], [0, .76, -.22], 1.45)
+});
+
+bounce(S, {
+  box: [[-6.43,.1,-6.18],[6.43,4.1,6.35]],
+  n: 110, passes: 2, reflect: [0,1.04,0], room: true
+});
+</script>
+</body>
+</html>

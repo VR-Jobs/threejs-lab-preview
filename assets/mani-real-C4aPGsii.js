@@ -1,0 +1,3 @@
+import"./modulepreload-polyfill-BnyTyFZV.js";var e=[[`radio`,`做一台复古收音机，木质外壳，旋钮可以转动，点击开关会亮灯`,1],[`car`,`一辆红色跑车停在展厅里`,1],[`sakura`,`春天的樱花公园，有小桥和长椅`,1],[`cyber`,`一个赛博朋克风格的街角，有霓虹灯招牌和雨后积水`,1],[`villa`,`a two-storey modern villa with a pool`,1],[`camp`,`做一个夜晚的露营地，有篝火、帐篷和一棵大树`,0]];document.getElementById(`v`).textContent=`22d3425`,document.getElementById(`list`).innerHTML=e.map(([e,t,n])=>`<section><h2>${t}</h2><div class="pair${n?``:` one`}">
+${n?`<figure><img src="./before/${e}.jpg" alt="改前：${t}" loading="lazy"><figcaption>改前</figcaption></figure>`:``}
+<a href="./${e}.html" target="_blank" rel="noopener"><figure><img src="./shots/${e}.jpg" alt="改后：${t}" loading="lazy"><figcaption>改后</figcaption><span class="go">打开三维页面</span></figure></a></div></section>`).join(``);

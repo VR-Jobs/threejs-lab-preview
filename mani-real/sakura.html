@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>春日樱花公园里，一座木拱桥跨过溪流，长椅旁不时飘落几片花瓣。</title>
+<!-- Manifest Real kit 1.0.0. How to edit this scene: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/GUIDE.txt  Sources of models, photos and materials: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/CREDITS.md -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}#ld{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#fff;animation:ld 1s linear infinite}@keyframes ld{to{transform:rotate(1turn)}}</style>
+<script>addEventListener('m3d:edit-mode',e=>{window.__mkEdit=!!e.detail?.editing});
+// a file did not arrive: load the page once more, then offer a button
+{const fail=()=>{if(window.__M3D_EDITOR__?.ready)return;if(!history.state?.mkr){history.replaceState({mkr:1},'');setTimeout(()=>location.reload(),500);return}const d=document.getElementById('ld');if(d)d.outerHTML='<button id="ld" style="animation:none;background:#fff;border:0;color:#111;font:22px/34px sans-serif" onclick="location.reload()" aria-label="reload">↻</button>'};
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||/failed to fetch|load failed|networkerror|importing a module/i.test(e.message||''))fail()},true)}
+for(const [r,l] of [['modulepreload',"three/three.module.min.js three/three.core.min.js kit/kit.js kit/glsl.js kit/engine.js kit/real.js kit/thin.js kit/props.js kit/sdf.js kit/car.js kit/building.js kit/ik.js kit/tree.js kit/grass.js kit/gi.js real/tex/bark.js real/hdri/noon.js real/tex/grass.js real/tex/gravel.js real/tex/oldwood.js real/tex/oak.js real/tex/sandstone.js real/model/bench.js real/model/rock-m.js real/model/rock-l.js real/person/w-cardigan.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/controls/OrbitControls.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/loaders/GLTFLoader.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/BufferGeometryUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/libs/meshopt_decoder.module.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/SkeletonUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/geometries/RoundedBoxGeometry.js"],['preload',"real/tex/bark-c.webp real/tex/bark-n.avif real/tex/bark-m.webp real/hdri/noon-b.webp real/hdri/noon-g.webp real/tex/grass-c.webp real/tex/grass-n.avif real/tex/grass-m.avif real/tex/gravel-c.webp real/tex/gravel-n.webp real/tex/gravel-m.webp real/tex/oldwood-c.webp real/tex/oldwood-n.webp real/tex/oldwood-m.webp real/tex/oak-c.webp real/tex/oak-n.webp real/tex/oak-m.webp real/tex/sandstone-c.webp real/tex/sandstone-n.webp real/tex/sandstone-m.webp real/model/bench.glb real/model/rock-m.glb real/model/rock-l.glb real/person/w-cardigan.glb"]])for(const u of l.split(' '))if(u){const e=document.createElement('link');e.rel=r;if(r==='preload')e.as='fetch';e.crossOrigin='anonymous';e.href=new URL(u,"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/");document.head.append(e)}</script>
+<script type="importmap">{"imports":{"three":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/three/three.module.min.js","three/addons/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/","kit":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/kit.js","kit/audio":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/audio.js","kit/books":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/books.js","kit/building":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/building.js","kit/car":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/car.js","kit/depth":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/depth.js","kit/gi":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/gi.js","kit/glsl":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/glsl.js","kit/grass":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/grass.js","kit/ik":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ik.js","kit/labels":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/labels.js","kit/land":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/land.js","kit/office":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/office.js","kit/particles":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/particles.js","kit/phys":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/phys.js","kit/pinyin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/pinyin.js","kit/props":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/props.js","kit/real":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/real.js","kit/ribbon":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ribbon.js","kit/room":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/room.js","kit/sdf":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sdf.js","kit/street":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/street.js","kit/thin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/thin.js","kit/town":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/town.js","kit/tree":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/tree.js","kit/volume":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/volume.js","kit/walk":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/walk.js","kit/sky":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sky.js","kit/house":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/house.js","kit/set":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/set.js","kit/shape":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/shape.js","real/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/real/"}}</script>
+</head>
+<body>
+<i id="ld"></i>
+<script type="module">
+// 春日樱花公园里，一座木拱桥跨过溪流，长椅旁不时飘落几片花瓣。
+import { createStage, THREE, rng } from 'kit';
+import { bounce } from 'kit/gi';
+import { meadow } from 'kit/grass';
+import { mirrorFloor, mesh, rbox } from 'kit/props';
+import { useSky, haze, metres } from 'kit/real';
+import { forest } from 'kit/tree';
+import noon from 'real/hdri/noon.js';
+import grass from 'real/tex/grass.js';
+import gravel from 'real/tex/gravel.js';
+import oldwood from 'real/tex/oldwood.js';
+import oak from 'real/tex/oak.js';
+import sandstone from 'real/tex/sandstone.js';
+import bench from 'real/model/bench.js';
+import stone from 'real/model/rock-m.js';
+import rock from 'real/model/rock-l.js';
+import woman from 'real/person/w-cardigan.js';
+
+const S = createStage({
+  eye: [3.8, 1.68, 8.3], look: [0.45, 1.30, -0.5], fov: 47,
+  shadowSize: 15, minDist: 1.6, maxDist: 27, near: .05, far: 130,
+  hint: '点击木桥或长椅，换个角度看樱花。'
+});
+S.o.meter = { key: .17, min: .8, max: 1.65 };
+S.o.bloom = .45;
+useSky(S, noon, { rot: 1.47, k: .95, sun: 1.05, blur: .16 });
+haze(S, { density: .003, rays: .09 });
+const rand = rng(436);
+
+const centre = z => .56 * Math.sin(z * .22) + .17 * Math.sin(z * .57);
+const half = z => 1.43 + .23 * Math.sin(z * .34);
+const bankDist = (x,z) => Math.abs(x - centre(z)) - half(z);
+const pathZ = x => -.13 * Math.sin(x * .49) - .013 * x * x;
+function bankY(x,z) {
+  const a = bankDist(x,z);
+  const ramp = THREE.MathUtils.smoothstep(a, -.44, .62);
+  const turf = (.046 * Math.sin(x * .85 + z * .6) + .042 * Math.sin(z * .84 - x * .52))
+    * THREE.MathUtils.smoothstep(Math.abs(z - pathZ(x)), .73, 3);
+  return -.66 * (1 - ramp) + turf * ramp;
+}
+const lawnMat = grass.mat({ tile: 2.7, roughness: .94 });
+const trailMat = gravel.mat({ tile: 1.4, dye: '#d8c5aa', roughness: .95 });
+function surface(name, nu, nv, point, mat) {
+  const p = [], uv = [], ids = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const [x,y,z] = point(i/nu,j/nv);
+    p.push(x,y,z);
+    uv.push(x,z);
+    if (i < nu && j < nv) {
+      const n = j * (nu+1) + i;
+      ids.push(n,n+nu+1,n+1,n+1,n+nu+1,n+nu+2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(ids);
+  g.computeVertexNormals();
+  const o = new THREE.Mesh(g,mat);
+  o.name = name;
+  o.receiveShadow = true;
+  S.add(o);
+}
+
+for (const side of [-1,1]) {
+  surface('溪岸草坡', 85, 165, (u,v) => {
+    const z = (v-.5)*67;
+    const inner = centre(z) + side*(half(z)-.8);
+    const x = side < 0 ? THREE.MathUtils.lerp(-35,inner,1-(1-u)**2)
+      : THREE.MathUtils.lerp(inner,35,u**2);
+    return [x,bankY(x,z),z];
+  }, lawnMat);
+}
+const water = mirrorFloor(S, { size: 74, fade: 38, rough: 2.3, wave: .34, color: '#35595a' });
+water.position.y = -.34;
+water.name = '倒映樱树的溪水';
+S.add(water);
+
+for (const [a,b] of [[-22,-2.32],[2.32,22]]) {
+  surface('浅色细砾步道', 104, 12, (u,v) => {
+    const x = a+(b-a)*u;
+    const width = .85 + .036*Math.sin(x*6) + .022*Math.sin(x*13.1);
+    const z = pathZ(x)+(v*2-1)*width;
+    return [x,bankY(x,z)+.013,z];
+  }, trailMat);
+}
+S.add(meadow(S, {
+  area: 62, h: .105, y: bankY,
+  skip: (x,z) => bankDist(x,z)<.43 || Math.abs(z-pathZ(x))<.85 ||
+    (Math.abs(x-3.77)<1.13 && Math.abs(z-1.46)<.36)
+}));
+
+const deck = oak.mat({ tile: .88, dye: '#957451', roughness: .76 });
+const frame = oldwood.mat({ tile: 1.2, dye: '#98795d', roughness: .83 });
+const foundation = sandstone.mat({ tile: .75, roughness: .91 });
+const iron = new THREE.MeshStandardMaterial({ color: '#47443c', metalness: .8, roughness: .49 });
+const bridge = new THREE.Group();
+bridge.name = '木拱桥';
+const length = 4.72;
+const width = 1.49;
+const crown = x => .079 + .46*Math.cos(Math.PI*x/length)**1.35;
+function part(name,g,m,at,rot) {
+  const o = mesh(g,m,at,rot);
+  o.name = name;
+  o.castShadow = o.receiveShadow = true;
+  bridge.add(o);
+  return o;
+}
+function box(name,x,y,z,w,h,d,r,m,rz=0) {
+  return part(name,metres(rbox(w,h,d,r)),m,[x,y,z],[0,0,rz]);
+}
+function curvedTimber(name,z,w,h,offset) {
+  const shape = new THREE.Shape();
+  const n = 48;
+  for (let i=0;i<=n;i++) {
+    const x = length*(i/n-.5), y = crown(x)+offset;
+    if (i===0) shape.moveTo(x,y);
+    else shape.lineTo(x,y);
+  }
+  for (let i=n;i>=0;i--) {
+    const x = length*(i/n-.5);
+    shape.lineTo(x,crown(x)+offset-h);
+  }
+  shape.closePath();
+  const g = new THREE.ExtrudeGeometry(shape,{depth:w-.012,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:2,steps:1});
+  part(name,metres(g),frame,[0,0,z-(w-.012)/2]);
+}
+for (const x of [-2.15,2.15]) {
+  box('砂岩桥台',x,-.19,0,.41,.38,1.77,.032,foundation);
+  box('端部踏板',x*1.099,.037,0,.20,.072,1.51,.014,deck);
+}
+for (const z of [-.55,0,.55]) curvedTimber('弧形承重木梁',z,.125,.20,-.046);
+const boltGeo = new THREE.CylinderGeometry(.008,.009,.005,8);
+for (let i=0;i<28;i++) {
+  const x = length*((i+.5)/28-.5);
+  const pitch = Math.atan2(crown(x+.031)-crown(x-.031),.062);
+  box('桥面木板',x,crown(x)-.024,0,length/28-.005,.048,width,.005,deck,pitch);
+  for (const z of [-.55,.55]) part('埋头螺钉',boltGeo,iron,[x,crown(x)+.001,z],[0,0,pitch]);
+}
+for (const z of [-.703,.703]) {
+  curvedTimber('磨圆的扶手',z,.112,.084,.805);
+  curvedTimber('栏杆下横档',z,.060,.058,.252);
+  for (const x of [-2.29,-1.17,0,1.17,2.29]) {
+    box('栏杆立柱',x,crown(x)+.353,z,.098,.899,.098,.008,frame);
+    part('立柱垫圈',new THREE.CylinderGeometry(.017,.017,.008,10),iron,
+      [x,crown(x)+.138,z+Math.sign(z)*.05],[Math.PI/2,0,0]);
+  }
+  for (const x of [-1.87,-1.52,-.78,-.39,.39,.78,1.52,1.87]) {
+    box('竖向栏条',x,crown(x)+.478,z,.035,.50,.038,.004,deck);
+  }
+}
+S.add(bridge);
+
+const seatX = 3.77, seatZ = 1.46;
+const seat = bench.make({ at: [seatX,bankY(seatX,seatZ)-.014,seatZ], ry: -.24 });
+seat.name = '临溪长椅';
+S.add(seat);
+for (const [x,z,w] of [[-1.65,2.8,.62],[1.22,-3.5,.7],[2.3,4.5,.64],[-2.5,-7,.74]]) {
+  S.add(rock.make({ at:[x,bankY(x,z)-.17,z], w, ry:rand()*6.28 }));
+}
+for (let i=0;i<50;i++) {
+  const z = -18+rand()*27;
+  const side = rand()<.5?-1:1;
+  const x = centre(z)+side*(half(z)+.13+rand()*.33);
+  if (Math.abs(z)<1.1) continue;
+  S.add(stone.make({ at:[x,bankY(x,z)-.008,z], w:.07+rand()*.19, ry:rand()*6.28 }));
+}
+
+const cherries = [
+  [-3.58,-1.38,1.00], [4.72,-1.78,1.04], [-3.07,-5.4,.91],
+  [2.88,-5.42,.86], [-6.27,1.23,1.01], [6.15,4.44,.86],
+  [-6.0,-7.6,1.03], [5.4,-8.1,.93], [1.56,-10.7,1.06], [-4.2,-11.8,.84]
+].map(([x,z,s])=>({x,z,s,y:bankY(x,z),ry:rand()*6.28}));
+S.add(forest(S,'cherry',cherries,{ seed:436 }));
+const outer = [];
+for (let i=0;i<31;i++) {
+  const side = i%2 ? -1 : 1;
+  const x = side*(4.8+rand()*23);
+  const z = -9-rand()*21;
+  outer.push({ x,z,y:bankY(x,z),s:.69+rand()*.47,ry:rand()*6.28 });
+}
+S.add(forest(S,'linden',outer,{seed:436}));
+S.add(forest(S,'bush',[
+  [-5.2,-3.1,1.05],[-7.3,-1.8,.86],[5.76,-2.87,.9],
+  [-3.9,-8.4,.63],[3.25,-8.52,.78],[7.55,1.4,.81]
+].map(([x,z,s])=>({x,z,s,y:bankY(x,z),ry:rand()*6.28})),{seed:436}));
+
+const petalGeo = new THREE.BufferGeometry();
+petalGeo.setAttribute('position',new THREE.Float32BufferAttribute([
+  0,.003,-.004, -.006,0,.001, -.005,.002,.013, -.002,.004,.017,
+  .001,.003,.015, .004,.004,.017, .007,.002,.010, .006,0,.001, 0,.001,.007
+],3));
+petalGeo.setIndex([0,8,1,1,8,2,2,8,3,3,8,4,4,8,5,5,8,6,6,8,7,7,8,0]);
+petalGeo.computeVertexNormals();
+const petalMat = new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:.79, side:THREE.DoubleSide });
+const fallen = new THREE.InstancedMesh(petalGeo,petalMat,450);
+const falling = new THREE.InstancedMesh(petalGeo,petalMat,54);
+falling.frustumCulled = false;
+const palette = ['#fbe6ea','#f9c9d6','#ecacc2','#f6d8dc'].map(c=>new THREE.Color(c));
+const dummy = new THREE.Object3D();
+for (let i=0;i<fallen.count;i++) {
+  const p = cherries[i%6], a = rand()*6.283, d = 2.33*Math.sqrt(rand());
+  let x = p.x+Math.cos(a)*d, z = p.z+Math.sin(a)*d;
+  if (bankDist(x,z)<.52) x = centre(z)+Math.sign(p.x)*(half(z)+.55+rand()*.33);
+  const onPath = Math.abs(z-pathZ(x))<.83 && Math.abs(x)>2.33;
+  dummy.position.set(x,bankY(x,z)+(onPath?.019:.008),z);
+  dummy.rotation.set(0,rand()*6.28,0);
+  dummy.scale.setScalar(.75+rand()*.6);
+  dummy.updateMatrix();
+  fallen.setMatrixAt(i,dummy.matrix);
+  fallen.setColorAt(i,palette[i%4]);
+}
+const drift = [];
+for (let i=0;i<falling.count;i++) {
+  const p = cherries[i%6];
+  drift.push({x:p.x+(rand()-.5)*2.8,z:p.z+(rand()-.5)*2.8,h:2.45+rand()*1.3,
+    start:rand(),speed:.22+rand()*.25,a:rand()*6.28,s:.82+rand()*.68});
+  falling.setColorAt(i,palette[i%4]);
+}
+S.add(fallen,falling);
+
+const visitor = woman.make({ at:[-6.9,0,pathZ(-6.9)], ry:1.46, clip:'idle' });
+S.add(visitor);
+visitor.look([-.6,1.7,.1]);
+S.onFrame((t,dt)=>{
+  visitor.update(dt);
+  for (let i=0;i<drift.length;i++) {
+    const p = drift[i], age = (t*p.speed+p.start*p.h)%p.h;
+    dummy.position.set(p.x+.29*age+.24*Math.sin(2*t+p.a),
+      .21+p.h-age,p.z+.11*age+.28*Math.cos(1.5*t+p.a));
+    dummy.rotation.set(t*2+p.a,t*.74+p.a,Math.sin(t*1.8+p.a)*1.15);
+    dummy.scale.setScalar(p.s*Math.min(1,age*5,(p.h-age)*5));
+    dummy.updateMatrix();
+    falling.setMatrixAt(i,dummy.matrix);
+  }
+  falling.instanceMatrix.needsUpdate = true;
+});
+S.on('tap',e=>{
+  if (e.hit(seat)) S.flyTo([4.85,1.24,2.78],[-.75,1.15,-1.85],1.45);
+  else if (e.hit(bridge)) S.flyTo([2.85,1.48,3.27],[-.5,.98,-.66],1.45);
+});
+S.bar({'全景':()=>S.flyTo([3.8,1.68,8.3],[.45,1.30,-.5],1.45)});
+bounce(S,{box:[[-10,.12,-12],[10,5,8]],n:90,reflect:[.4,1,1.3]});
+</script>
+</body>
+</html>

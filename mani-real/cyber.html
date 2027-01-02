@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雨后的赛博朋克街角，拉面店的霓虹倒映在积水里，点击招牌可以走近看。</title>
+<!-- Manifest Real kit 1.0.0. How to edit this scene: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/GUIDE.txt  Sources of models, photos and materials: https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/CREDITS.md -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12}#ld{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ffffff22;border-top-color:#fff;animation:ld 1s linear infinite}@keyframes ld{to{transform:rotate(1turn)}}</style>
+<script>addEventListener('m3d:edit-mode',e=>{window.__mkEdit=!!e.detail?.editing});
+// a file did not arrive: load the page once more, then offer a button
+{const fail=()=>{if(window.__M3D_EDITOR__?.ready)return;if(!history.state?.mkr){history.replaceState({mkr:1},'');setTimeout(()=>location.reload(),500);return}const d=document.getElementById('ld');if(d)d.outerHTML='<button id="ld" style="animation:none;background:#fff;border:0;color:#111;font:22px/34px sans-serif" onclick="location.reload()" aria-label="reload">↻</button>'};
+addEventListener('error',e=>{if(e.target?.tagName==='SCRIPT'||/failed to fetch|load failed|networkerror|importing a module/i.test(e.message||''))fail()},true)}
+for(const [r,l] of [['modulepreload',"three/three.module.min.js three/three.core.min.js kit/kit.js kit/glsl.js kit/engine.js kit/real.js kit/thin.js kit/props.js kit/sdf.js kit/car.js kit/building.js kit/ik.js kit/gi.js kit/shape.js real/hdri/night-street.js real/tex/asphalt2.js real/tex/slabs.js real/tex/concrete.js real/tex/brick.js real/tex/brushed.js real/model/barstool.js real/model/elec-box.js real/model/manhole.js real/model/trashbag.js real/model/pipes.js real/person/w-jacket.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/controls/OrbitControls.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/loaders/GLTFLoader.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/BufferGeometryUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/libs/meshopt_decoder.module.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/utils/SkeletonUtils.js https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/geometries/RoundedBoxGeometry.js"],['preload',"real/hdri/night-street-b.webp real/hdri/night-street-g.webp real/tex/asphalt2-c.webp real/tex/asphalt2-n.webp real/tex/asphalt2-m.webp real/tex/slabs-c.webp real/tex/slabs-n.webp real/tex/slabs-m.webp real/tex/concrete-c.webp real/tex/concrete-n.avif real/tex/concrete-m.webp real/tex/brick-c.webp real/tex/brick-n.webp real/tex/brick-m.webp real/tex/brushed-c.webp real/tex/brushed-n.webp real/tex/brushed-m.webp real/model/barstool.glb real/model/elec-box.glb real/model/manhole.glb real/model/trashbag.glb real/model/pipes.glb real/person/w-jacket.glb"]])for(const u of l.split(' '))if(u){const e=document.createElement('link');e.rel=r;if(r==='preload')e.as='fetch';e.crossOrigin='anonymous';e.href=new URL(u,"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/");document.head.append(e)}</script>
+<script type="importmap">{"imports":{"three":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/three/three.module.min.js","three/addons/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/three-0.184.0/examples/jsm/","kit":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/kit.js","kit/audio":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/audio.js","kit/books":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/books.js","kit/building":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/building.js","kit/car":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/car.js","kit/depth":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/depth.js","kit/gi":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/gi.js","kit/glsl":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/glsl.js","kit/grass":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/grass.js","kit/ik":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ik.js","kit/labels":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/labels.js","kit/land":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/land.js","kit/office":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/office.js","kit/particles":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/particles.js","kit/phys":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/phys.js","kit/pinyin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/pinyin.js","kit/props":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/props.js","kit/real":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/real.js","kit/ribbon":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/ribbon.js","kit/room":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/room.js","kit/sdf":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sdf.js","kit/street":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/street.js","kit/thin":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/thin.js","kit/town":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/town.js","kit/tree":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/tree.js","kit/volume":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/volume.js","kit/walk":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/walk.js","kit/sky":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/sky.js","kit/house":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/house.js","kit/set":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/set.js","kit/shape":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/kit/shape.js","real/":"https://vr-jobs.github.io/threejs-lab-preview/mani-real/js/vendor/mani-real-1.0.0/real/"}}</script>
+</head>
+<body>
+<i id="ld"></i>
+<script type="module">
+// 雨后的赛博朋克街角，拉面店的霓虹倒映在积水里，点击招牌可以走近看。
+import { createStage, THREE, V, rng } from 'kit';
+import { buildings } from 'kit/building';
+import { car } from 'kit/car';
+import { bounce } from 'kit/gi';
+import { mesh, rbox } from 'kit/props';
+import { useSky, ground, haze, metres, glassy } from 'kit/real';
+import { print } from 'kit/shape';
+import sky from 'real/hdri/night-street.js';
+import asphalt from 'real/tex/asphalt2.js';
+import slabs from 'real/tex/slabs.js';
+import concrete from 'real/tex/concrete.js';
+import brick from 'real/tex/brick.js';
+import steel from 'real/tex/brushed.js';
+import stool from 'real/model/barstool.js';
+import elec from 'real/model/elec-box.js';
+import drain from 'real/model/manhole.js';
+import bin from 'real/model/trashbag.js';
+import pipe from 'real/model/pipes.js';
+import walker from 'real/person/w-jacket.js';
+
+const S = createStage({
+  eye: [5.5, 1.64, 6.9], look: [-3.1, 2.25, -3.45], fov: 42,
+  minDist: 2.1, maxDist: 27, shadowSize: 15, near: .05, far: 220,
+  hint: '点击「零点拉面」招牌，切换街景与店门视角'
+});
+S.o.meter = { key: .1, min: .66, max: 1.18 };
+S.o.bloom = .45;
+useSky(S, sky, { rot: 3.9, k: .42, sun: .22, bg: false });
+S.scene.background = new THREE.Color('#101321');
+ground(S, asphalt, { size: 130, tile: 3, wet: .85, tint: '#414450' });
+haze(S, { density: .007, color: '#262338', rays: .06 });
+
+const r = rng(917);
+const paving = slabs.mat({ dye: '#555969', roughness: .34, tile: 1.35 });
+const stone = concrete.mat({ dye: '#777178', tile: 2.2 });
+const facade = brick.mat({ dye: '#54404a', tile: 1.45 });
+const frame = steel.mat({ dye: '#343340', roughness: .38, tile: .48 });
+const glass = glassy({}, { thick: .018 });
+const paint = asphalt.mat({ dye: '#b7aca2', roughness: .53, tile: .65 });
+const dark = new THREE.MeshStandardMaterial({ color: '#161722', roughness: .66 });
+
+function block(parent, name, dims, at, material, radius = .017) {
+  const o = mesh(metres(rbox(...dims, radius)), material, at);
+  o.name = name;
+  o.castShadow = o.receiveShadow = true;
+  parent.add(o);
+  return o;
+}
+function neon(color, strength = 4) {
+  return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: strength, roughness: .3 });
+}
+function glow(at, color, k, reach) {
+  const l = new THREE.PointLight(color, k, reach, 2);
+  l.position.set(...at);
+  S.add(l);
+  return l;
+}
+const pink = neon('#ff397c'), teal = neon('#36e6e9'), amber = neon('#ffc58b', 2.8);
+const city = new THREE.Group();
+S.add(city);
+for (const [x,z] of [[-24,-24],[32,-24],[-24,32],[32,32]]) {
+  block(city,'Raised sidewalk',[46,.16,46],[x,.07,z],paving,.07);
+}
+for (const [x,z,sx,sz] of [[-13,-.98,24,.16],[-.98,-13,.16,24],[-13,8.98,24,.16],[8.98,-13,.16,24]]) {
+  block(city,'Granite curb',[sx,.2,sz],[x,.085,z],stone,.025);
+}
+for (let i=0;i<8;i++) {
+  block(city,'Worn crossing stripe',[.46,.007,2.1],[.21+i*1.05,.009,-.02],paint,.003);
+  block(city,'Worn crossing stripe',[2.1,.007,.46],[.05,.009,.32+i*1.05],paint,.003);
+}
+for (const z of [-7,-14,-21,16,23]) block(city,'Lane divider',[.105,.007,2.2],[4,.009,z],paint,.002);
+
+S.add(buildings([
+  {x:-8,z:-18,w:9,d:9,h:17,type:1,seed:917},
+  {x:-17,z:-6,w:7,d:9,h:13,type:2,seed:917},
+  {x:14,z:-13,w:7,d:10,h:17,type:3,seed:917},
+  {x:17,z:-29,w:12,d:13,h:29,type:0,seed:917},
+  {x:-17,z:-32,w:11,d:10,h:33,type:3,seed:917},
+  {x:-4,z:-45,w:8,d:12,h:29,type:4,seed:917},
+  {x:12,z:-47,w:9,d:8,h:22,type:0,seed:917},
+  {x:-28,z:15,w:10,d:7,h:15,type:2,seed:917}
+], {night:.86}));
+
+const shop = new THREE.Group();
+shop.name = '零点拉面 · 临街店铺';
+S.add(shop);
+block(shop,'Upper brickwork',[8.2,5.3,6.8],[-5.95,5.74,-5.3],facade);
+block(shop,'Concrete lintel',[8.4,.32,6.94],[-5.95,3.11,-5.3],stone);
+block(shop,'Rear wall',[8.1,3.08,.23],[-5.95,1.65,-8.6],facade);
+block(shop,'West wall',[.24,3.08,6.7],[-9.93,1.65,-5.27],facade);
+block(shop,'Shop floor',[8.02,.08,6.62],[-5.95,.179,-5.25],stone);
+for (const x of [-9.82,-6.99,-4.46,-1.95]) block(shop,'Steel storefront mullion',[.14,2.89,.22],[x,1.59,-1.95],frame);
+for (const z of [-8.55,-6.37,-4.12]) block(shop,'Side mullion',[.18,2.89,.15],[-1.95,1.59,z],frame);
+for (const [x,w] of [[-8.4,2.67],[-5.72,2.39],[-3.2,2.36]]) {
+  block(shop,'Front window glass',[w,2.37,.022],[x,1.71,-1.94],glass,.004);
+  block(shop,'Dark tiled window base',[w,.36,.22],[x,.33,-1.96],frame);
+}
+for (const [z,w] of [[-7.46,2.02],[-5.25,2.11],[-3.04,2.02]]) {
+  block(shop,'Side window glass',[.024,2.42,w],[-1.95,1.7,z],glass,.004);
+  block(shop,'Side window base',[.21,.34,w],[-1.95,.33,z],frame);
+}
+block(shop,'Service counter',[5.6,.91,.85],[-5.78,.674,-4.3],frame);
+block(shop,'Counter top',[5.68,.06,.94],[-5.78,1.149,-4.3],stone);
+for (const x of [-7.8,-6.55,-5.3,-4.05]) S.add(stool.make({at:[x,.22,-3.39]}));
+for (const x of [-7.65,-5.9,-4.13]) {
+  block(shop,'Warm hanging task light',[.83,.028,.095],[x,2.66,-4.14],amber);
+  glow([x,2.54,-4.12],'#ffc088',13,5.2);
+}
+for (const y of [4.5,6.34]) {
+  for (const x of [-8.75,-6.78,-4.81,-2.84]) {
+    block(shop,'Upper window frame',[1.18,1.14,.095],[x,y,-1.87],stone);
+    block(shop,'Recessed window',[1.03,.99,.03],[x,y,-1.81],dark);
+    block(shop,'Window transom',[1.03,.035,.045],[x,y+.18,-1.78],frame);
+    block(shop,'Window sill',[1.28,.085,.21],[x,y-.53,-1.81],stone);
+  }
+}
+block(shop,'Projecting rain canopy',[8.21,.15,.96],[-5.94,2.96,-1.49],frame);
+block(shop,'Cyan canopy tube',[8.09,.023,.026],[-5.94,2.9,-1.002],teal,.01);
+block(shop,'Neon sign housing',[4.32,.99,.14],[-5.11,3.53,-1.69],frame,.04);
+const sign = print(4.2,.89,(ctx,W,H)=>{
+  ctx.fillStyle='#201521'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#fd5d9b'; ctx.lineWidth=H*.025;
+  ctx.strokeRect(W*.022,H*.09,W*.956,H*.82);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.shadowColor='#ff357b'; ctx.shadowBlur=H*.058;
+  ctx.fillStyle='#ffc1dd'; ctx.font=`bold ${H*.51}px "Microsoft YaHei", sans-serif`;
+  ctx.fillText('零 点 拉 面',W*.5,H*.43);
+  ctx.shadowBlur=0; ctx.fillStyle='#ff84b5'; ctx.font=`${H*.146}px monospace`;
+  ctx.fillText('M I D N I G H T   N O O D L E S',W*.5,H*.76);
+},{glow:2.5});
+sign.position.set(-5.11,3.53,-1.61);
+shop.add(sign);
+
+const blade = new THREE.Group();
+blade.position.set(-1.54,4.13,-2.21);
+blade.rotation.y=.6;
+shop.add(blade);
+block(blade,'Blade sign case',[.69,2.55,.17],[0,0,0],frame,.027);
+for (const x of [-.304,.304]) block(blade,'Cyan glass edge',[.019,2.41,.021],[x,0,.1],teal,.007);
+const vertical = print(.56,2.35,(ctx,W,H)=>{
+  ctx.fillStyle='#09212a'; ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle='#9ffffa'; ctx.shadowColor='#27dce5'; ctx.shadowBlur=W*.13;
+  ctx.font=`bold ${W*.71}px sans-serif`;
+  '深夜营业'.split('').forEach((ch,i)=>ctx.fillText(ch,W*.5,H*(.15+i*.222)));
+},{glow:2.3});
+vertical.position.z=.1;
+blade.add(vertical);
+
+const pinkLight = glow([-5.12,3.25,-.86],'#ff397e',39,8.5);
+glow([-1.29,3.65,-1.25],'#39e0ef',33,9);
+glow([1.5,4.25,-9.1],'#95a9ff',39,12);
+S.add(elec.make({at:[-1.75,.38,-5.9],ry:Math.PI/2}),
+  pipe.pieces()[2].make({at:[-9.37,.16,-1.81],h:2.63}), 
+  bin.make({at:[-8.91,.15,-1.42],h:.43}),
+  bin.make({at:[-9.42,.15,-1.37],h:.35}),
+  drain.make({at:[2.64,.001,1.7],h:.026}));
+
+const cab = car('#283246',{type:'sedan',lod:0,dirt:.22}).lights({head:.8});
+cab.rotation.y=Math.PI/2;
+cab.position.set(6.36,0,-7.4);
+S.add(cab);
+const person = walker.make({at:[-2.64,.155,-1.44],ry:-.53,clip:'idle'});
+S.add(person);
+
+const reflectionTime={value:0};
+const puddleMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false,
+  uniforms:{clock:reflectionTime},
+  vertexShader:`varying vec3 p; varying vec2 q;
+    void main(){q=uv*2.-1.;p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+  fragmentShader:`uniform float clock;varying vec3 p;varying vec2 q;
+    float band(vec3 d,vec3 c,vec2 halfSize,vec2 wobble){
+      float t=(c.z-p.z)/min(d.z,-.002);
+      vec2 e=abs((p+d*t-c).xy+wobble)-halfSize;
+      return exp(-19.*length(max(e,0.)))*step(.0,t);
+    }
+    void main(){
+      vec3 v=normalize(p-cameraPosition);
+      vec3 d=vec3(v.x,-v.y,v.z);
+      vec2 wav=vec2(sin(p.z*83.+sin(p.x*40.)+clock*1.2)*.081,
+                    sin(p.x*27.+p.z*52.-clock*1.6)*.048);
+      float a=band(d,vec3(-5.1,3.53,-1.59),vec2(1.91,.34),wav);
+      float b=band(d,vec3(-5.94,2.9,-1.),vec2(4.,.034),wav);
+      float c=band(d,vec3(-1.49,4.13,-2.11),vec2(.28,1.16),wav);
+      float edge=1.-smoothstep(.77,1.,length(q)+.045*sin(q.x*39.+q.y*21.));
+      vec3 col=vec3(.036,.046,.072)+a*vec3(.84,.06,.24)+(b+c)*vec3(.045,.59,.67);
+      gl_FragColor=vec4(col,edge*mix(.35,.84,pow(1.-abs(v.y),1.6)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+});
+function puddle(x,z,w,d,angle) {
+  const pos=[0,.012,0], uv=[.5,.5], idx=[];
+  for(let i=0;i<64;i++){
+    const a=i/64*Math.PI*2, k=.84+.085*Math.sin(a*5+angle)+.048*Math.cos(a*9)+.046*r();
+    const u=Math.cos(a)*k, v=Math.sin(a)*k;
+    pos.push(u*w*.5,.012,v*d*.5);
+    uv.push(.5+.5*u/k,.5+.5*v/k);
+    idx.push(0,1+(i+1)%64,1+i);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setIndex(idx);
+  const o=mesh(g,puddleMat,[x,0,z],[0,angle,0]);
+  o.name='Rainwater in shallow road depression';
+  o.userData.noGI=true;
+  S.add(o);
+}
+puddle(1.9,4.42,5.6,2.2,.12);
+puddle(3.52,2.5,3.8,1.42,-.31);
+puddle(-1.42,3.05,2.3,1.19,.5);
+puddle(6.65,5.45,2.5,2.27,.27);
+puddle(2.96,-2.97,1.7,3.62,-.29);
+puddle(-5.49,.92,3.27,.83,-.12);
+
+let close=false;
+S.on('tap', e=>{
+  if(!e.hit([sign,vertical])) return;
+  close=!close;
+  if(close) S.flyTo([.11,1.61,3.32],[-4.99,2.46,-1.84],1.35);
+  else S.flyTo([5.5,1.64,6.9],[-3.1,2.25,-3.45],1.35);
+});
+S.bar({'街角全景':()=>{close=false;S.flyTo([5.5,1.64,6.9],[-3.1,2.25,-3.45],1.35);}});
+S.onFrame((t,dt)=>{
+  reflectionTime.value=t;
+  pinkLight.intensity=39+1.25*Math.sin(t*1.6)+.6*Math.sin(t*21.7);
+  person.update(dt);
+  person.look(V(-4.4,1.62,-2.68));
+});
+bounce(S,{box:[[-12,.12,-11],[9,9,9]],n:90,reflect:[-.2,1,2.8]});
+</script>
+</body>
+</html>

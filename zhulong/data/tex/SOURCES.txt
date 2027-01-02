@@ -1,0 +1,5 @@
+All CC0 1.0 (public domain).
+paint MT-363, streak MT-239, quarry MT-177, tiger MT-305, gravel MT-118: Poly Haven (https://polyhaven.com)
+bare MT-153, rust MT-390, cast MT-319, brush MT-202, tread MT-160: ambientCG, Lennart Demes (https://ambientcg.com)
+rocks (tools/rocks.py) MD-0403, MD-1465, MD-1880, MD-2285, MD-2323, MD-2592, MD-2807, MD-3228, MD-3591, MD-4313, MD-5808: Poly Haven
+props (tools/props.py) MD-0027, MD-0303, MD-0492, MD-0881, MD-1243, MD-1914, MD-4238, MD-5340, MD-6184: Poly Haven
